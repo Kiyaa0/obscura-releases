@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="128" height="128" role="img" aria-label="Obscura Logo">
+  <rect width="96" height="96" rx="24" fill="#14161A"/>
+  <path d="M36 26 H56 L70 40 V60 Q70 70 60 70 H36 Q26 70 26 60 V36 Q26 26 36 26 Z"
+        fill="none"
+        stroke="#FFD27A"
+        stroke-width="6.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+  <circle cx="48" cy="48" r="6" fill="#FFD27A"/>
+</svg>
