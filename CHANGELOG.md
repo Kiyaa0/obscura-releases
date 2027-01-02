@@ -1,12 +1,18 @@
 # Changelog
 
+## v1.0.1
+- **Fix Kritis Plugin:** Repackage class R8 Obscura Core (`-repackageclasses 'id.obscura.app.r8'`) agar tidak bentrok dengan nama class pendek di APK plugin saat verifikasi native ART (`dex2oat` / `artd`) — memperbaiki error `Verifier rejected class ...` di seluruh 10 plugin dinamis.
+- **Hardening Runtime:** Gunakan `ChildFirstDexClassLoader` di `DynamicPluginManager` sebagai isolasi tambahan lintas `DexClassLoader`.
+- **Observability:** Tambahkan `Log.e("ObscuraPlugin", ...)` di `PluginHostActivity` agar stack trace error plugin selalu tercatat di `logcat`.
+
 ## v1.0.0
 - **Core:** Rilis stabil pertama **Obscura v1.0.0**.
-- **Fix Kritis:** Tambah izin ndroid.permission.USE_BIOMETRIC dan guard BiometricPrompt.authenticate() agar Kunci Ruang Gelap (Biometrik / PIN) tidak crash saat launch.
-- **Fix UI:** Perbaiki label ukuran plugin (88 KB) agar tidak terpotong/pecah baris pada judul plugin panjang di Plugin Hub.
-- **Fix Copy:** Perbaiki teks 100%% menjadi 100% di layar beranda.
-- **Catalog:** Arahkan tautan rilis di index.json ke Kiyaa0/obscura-releases.
-- **Plugins:** Seluruh **11 plugin modular** disinkronkan ke rilis **1.0.0** di Kiyaa0/obscura-plugins.
+- **Fix Kritis:** Tambah izin `android.permission.USE_BIOMETRIC` dan guard `BiometricPrompt.authenticate()` agar Kunci Ruang Gelap (Biometrik / PIN) tidak crash saat launch.
+- **Fix UI:** Perbaiki label ukuran plugin (`88 KB`) agar tidak terpotong/pecah baris pada judul plugin panjang di Plugin Hub.
+- **Fix Copy:** Perbaiki teks `100%%` menjadi `100%` di layar beranda.
+- **Catalog:** Arahkan tautan rilis di `index.json` ke `Kiyaa0/obscura-releases`.
+- **Plugins:** Seluruh **11 plugin modular** disinkronkan ke rilis `v1.0.0` di `Kiyaa0/obscura-plugins`.
+
 ## v0.5.0
 - **Core:** Tambah preset kompres JPG target ukuran (`Asli`, `< 200 KB`, `< 500 KB`, `< 1 MB`) saat ekspor dari halaman pindai/gambar.
 - **Core:** Tambah tag dokumen ringan (`#Identitas`, `#Kerja`, `#Kuliah`, `#Struk`) & filter tag di Home.
@@ -29,9 +35,3 @@
 
 ## v0.3.0
 - Dukungan dynamic in-app plugins via `DexClassLoader` (`PluginHostActivity` + `DynamicPluginManager`), optimasi ukuran APK Core, dan penamaan APK rilis `obscura-*.apk`.
-
-## v0.2.x
-- Dynamic catalog discovery & offline cache, registrasi 9 modul plugin modular, `PdfToImage`, 4-point deskew, dan peningkatan alur kamera.
-
-## v0.1.0
-- Rilis awal Obscura Core (Image to PDF, ID Card/KTP composer, ML Kit Document Scanner, PDF Viewer, Share Target, dan fondasi Plugin Hub).
